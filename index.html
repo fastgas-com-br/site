@@ -35,7 +35,7 @@ fbq('track', 'PageView');
 <title>Fastgas para distribuidoras | Pedidos de gás e água no WhatsApp</title>
 <meta name="description" content="Receba pedidos de gás e água no WhatsApp da sua distribuidora, com o seu número e a sua marca. Atendimento automático 24h, catálogo e preços por região. A partir de R$299/mês." />
 <link rel="canonical" href="https://fastgas.com.br/" />
-<meta name="theme-color" content="#FFFFFF" />
+<meta name="theme-color" content="#FFC533" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Fastgas" />
@@ -52,7 +52,6 @@ fbq('track', 'PageView');
 <meta name="twitter:title" content="Fastgas para distribuidoras | Pedidos de gás e água no WhatsApp" />
 <meta name="twitter:description" content="Receba pedidos de gás e água no WhatsApp da sua distribuidora, com o seu número e a sua marca. Atendimento automático 24h, catálogo e preços por região. A partir de R$299/mês." />
 <meta name="twitter:image" content="https://fastgas.com.br/og-image-distributors.png" />
-
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-32.png">
 <link rel="alternate icon" href="favicon.ico">
@@ -61,18 +60,20 @@ fbq('track', 'PageView');
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --yellow: #FFB800;
-    --yellow-bright: #FFC533;
+    --yellow: #FFC533;
     --ink: #1F1F1F;
     --ink-2: #2B2B2B;
-    --ink-3: #333333;
-    --ink-soft: #4A4A4A;
-    --line: rgba(255, 255, 255, 0.08);
-    --line-dark: rgba(0, 0, 0, 0.08);
+    --ink-soft: #5C5C5C;
     --mute: #6E6E6E;
-    --white: #FFFFFF;
+    --line: #ECECEC;
+    --bg: #FFFFFF;
+    --bg-soft: #F5F5F5;
     --green-wa: #25D366;
-    --green-deep: #128C7E;
+    --ok: #18A957;
+    --shadow-xl: 0 40px 80px -20px rgba(0,0,0,0.18), 0 16px 32px -12px rgba(0,0,0,0.08);
+    --r: 16px;
+    --r-lg: 22px;
+    --r-xl: 28px;
     --display: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   }
@@ -81,20 +82,20 @@ fbq('track', 'PageView');
   body {
     margin: 0;
     font-family: var(--body);
-    font-weight: 500;
     color: var(--ink);
-    background: var(--white);
+    background: var(--bg);
+    font-weight: 500;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    line-height: 1.5;
   }
   img, svg { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
-  button { font: inherit; cursor: pointer; }
+  button { font: inherit; cursor: pointer; border: none; background: none; }
 
   .container {
     width: 100%;
-    max-width: 1240px;
+    max-width: 1180px;
     margin: 0 auto;
     padding: 0 24px;
   }
@@ -104,9 +105,10 @@ fbq('track', 'PageView');
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--white);
-    border-bottom: 1px solid var(--line-dark);
-    color: var(--ink);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
   }
   .nav-inner {
     display: flex;
@@ -114,21 +116,9 @@ fbq('track', 'PageView');
     justify-content: space-between;
     height: 72px;
   }
-  .logo {
-    display: inline-flex;
-    align-items: center;
-  }
-  .logo img {
-    height: 45px;
-    width: auto;
-    display: block;
-    border-radius: 8px;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
+  .logo { display: inline-flex; align-items: center; }
+  .logo img { height: 45px; width: auto; display: block; border-radius: 8px; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
   .nav-link {
     font-size: 14.5px;
     font-weight: 500;
@@ -140,76 +130,49 @@ fbq('track', 'PageView');
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    height: 42px;
-    padding: 0 18px;
+    height: 40px;
+    padding: 0 20px 0 16px;
     background: var(--green-wa);
-    color: var(--ink);
-    border-radius: 10px;
-    font-weight: 600;
+    color: #FFFFFF;
+    border-radius: 999px;
+    font-weight: 700;
     font-size: 14px;
-    transition: background .2s ease, color .2s ease;
+    transition: transform .15s ease;
   }
-  .nav-cta:hover { background: var(--green-deep); color: var(--white); }
+  .nav-cta:hover { transform: translateY(-1px); }
   .nav-cta svg { width: 18px; height: 18px; flex-shrink: 0; }
 
   /* --- HERO --- */
-  .hero {
-    background: var(--ink);
-    color: var(--white);
-    position: relative;
-    overflow: hidden;
-    padding: 64px 0 96px;
-  }
-  .hero-grid {
+  .hero { padding: 80px 0 100px; overflow: hidden; }
+  .hero-inner {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 64px;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
     align-items: center;
   }
-  h1.hero-title {
+  h1 {
     font-family: var(--display);
-    font-size: clamp(40px, 5vw, 54px);
-    line-height: 1.08;
+    font-size: clamp(40px, 5.5vw, 60px);
+    font-weight: 800;
+    line-height: 1.04;
     letter-spacing: -0.035em;
     margin: 0 0 24px;
-    font-weight: 800;
-    color: var(--white);
+    text-wrap: balance;
   }
   .hero-sub {
     font-size: 22px;
-    font-weight: 400;
-    color: rgba(255,255,255,0.72);
-    max-width: 540px;
+    color: var(--ink-soft);
     line-height: 1.5;
     margin: 0 0 36px;
+    max-width: 520px;
+    font-weight: 400;
   }
-  .hero-cta {
+  .hero-cta-row {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
     flex-wrap: wrap;
   }
-  .hero-ghost {
-    font-size: 15px;
-    font-weight: 600;
-    color: rgba(255,255,255,0.7);
-    transition: color .15s ease;
-  }
-  .hero-ghost:hover { color: var(--white); }
-  .hero-price {
-    margin: 18px 0 0;
-    font-size: 15px;
-    color: rgba(255,255,255,0.6);
-  }
-  .hero-price b { color: var(--white); font-weight: 700; }
-  .hero-seal {
-    display: inline-block;
-    margin-top: 32px;
-    background: var(--white);
-    border-radius: 12px;
-    padding: 12px 16px;
-  }
-  .hero-seal img { width: 150px; height: auto; }
   .btn-primary {
     display: inline-flex;
     align-items: center;
@@ -217,23 +180,28 @@ fbq('track', 'PageView');
     height: 60px;
     padding: 0 28px;
     background: var(--green-wa);
-    color: var(--ink);
-    border: none;
-    border-radius: 12px;
+    color: #FFFFFF;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    transition: transform .15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-primary svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .hero-ghost {
+    font-size: 15px;
     font-weight: 600;
-    font-size: 16px;
-    letter-spacing: -0.005em;
-    transition: transform .15s ease, background .2s ease;
+    color: var(--ink-soft);
+    transition: color .15s ease;
   }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    background: var(--green-deep);
-    color: var(--white);
-  }
-  .btn-primary:active { transform: translateY(0); }
-  .btn-primary svg { width: 22px; height: 22px; color: currentColor; flex-shrink: 0; }
+  .hero-ghost:hover { color: var(--ink); }
+  .hero-price { margin: 20px 0 0; font-size: 15px; color: var(--ink-soft); }
+  .hero-price b { color: var(--ink); font-weight: 700; }
+  .hero-seal { margin-top: 36px; }
+  .hero-seal img { width: 160px; height: auto; }
 
-  /* --- PHONE MOCK (WhatsApp) --- */
+  /* --- PHONE (iPhone + WhatsApp) --- */
   .phone-stage {
     position: relative;
     display: flex;
@@ -248,10 +216,7 @@ fbq('track', 'PageView');
     background: #1a1a1c;
     border-radius: 52px;
     padding: 8px;
-    box-shadow:
-      0 0 0 2px #2c2c2e,
-      0 0 0 3px #0a0a0a,
-      0 40px 80px -20px rgba(0,0,0,0.18), 0 16px 32px -12px rgba(0,0,0,0.08);
+    box-shadow: 0 0 0 2px #2c2c2e, 0 0 0 3px #0a0a0a, var(--shadow-xl);
     position: relative;
     z-index: 2;
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -259,10 +224,8 @@ fbq('track', 'PageView');
   .phone::before {
     content: "";
     position: absolute;
-    left: -3px;
-    top: 110px;
-    width: 3px;
-    height: 32px;
+    left: -3px; top: 110px;
+    width: 3px; height: 32px;
     background: #2c2c2e;
     border-radius: 2px 0 0 2px;
     box-shadow: 0 50px 0 #2c2c2e, 0 96px 0 #2c2c2e;
@@ -270,10 +233,8 @@ fbq('track', 'PageView');
   .phone::after {
     content: "";
     position: absolute;
-    right: -3px;
-    top: 140px;
-    width: 3px;
-    height: 56px;
+    right: -3px; top: 140px;
+    width: 3px; height: 56px;
     background: #2c2c2e;
     border-radius: 0 2px 2px 0;
   }
@@ -288,22 +249,18 @@ fbq('track', 'PageView');
   }
   .island {
     position: absolute;
-    top: 12px;
-    left: 50%;
+    top: 12px; left: 50%;
     transform: translateX(-50%);
-    width: 116px;
-    height: 34px;
+    width: 116px; height: 34px;
     background: #000;
     border-radius: 22px;
     z-index: 10;
   }
   .home-bar {
     position: absolute;
-    bottom: 8px;
-    left: 50%;
+    bottom: 8px; left: 50%;
     transform: translateX(-50%);
-    width: 134px;
-    height: 5px;
+    width: 134px; height: 5px;
     background: #111;
     border-radius: 3px;
     opacity: 0.55;
@@ -335,7 +292,7 @@ fbq('track', 'PageView');
   .wa-avatar {
     width: 36px; height: 36px;
     border-radius: 50%;
-    background: var(--yellow-bright);
+    background: var(--yellow);
     overflow: hidden;
     flex-shrink: 0;
   }
@@ -386,8 +343,7 @@ fbq('track', 'PageView');
   }
   .msg .time {
     position: absolute;
-    right: 8px;
-    bottom: 4px;
+    right: 8px; bottom: 4px;
     font-size: 10.5px;
     color: rgba(0,0,0,0.45);
     display: inline-flex;
@@ -440,7 +396,6 @@ fbq('track', 'PageView');
     font-weight: 600;
     font-size: 14px;
     letter-spacing: 0.01em;
-    border: none;
     font-family: inherit;
   }
   .tpl-btn svg { width: 16px; height: 16px; }
@@ -490,74 +445,79 @@ fbq('track', 'PageView');
   .wa-input .send { width: 38px; height: 38px; background: #075E54; color: #fff; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
   .wa-input .send svg { color: #fff; }
 
-  /* --- SECTION SHELL --- */
-  section { padding: 110px 0; position: relative; }
-  .section-head { margin-bottom: 56px; }
+  /* --- SECTIONS --- */
+  section { padding: 96px 0; }
+  .soft { background: var(--bg-soft); }
+  .section-head {
+    text-align: center;
+    margin: 0 auto 56px;
+    max-width: 720px;
+  }
   h2 {
     font-family: var(--display);
     font-size: clamp(36px, 4.2vw, 42px);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-    margin: 0;
     font-weight: 700;
-    max-width: 720px;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin: 0;
     text-wrap: balance;
   }
 
-  /* --- HOW IT WORKS --- */
-  .how { background: var(--white); }
-  .steps {
+  /* --- COMO FUNCIONA --- */
+  .how-steps {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 20px;
   }
   .step {
-    background: var(--white);
-    border: 1px solid var(--line-dark);
-    border-radius: 20px;
-    padding: 36px 28px 32px;
-    position: relative;
+    background: var(--bg-soft);
+    border-radius: var(--r-lg);
+    padding: 36px 32px 32px;
   }
   .step-num {
-    width: 64px; height: 64px;
-    border-radius: 16px;
-    background: var(--ink);
-    color: var(--white);
-    font-family: var(--display);
+    font-size: 13px;
     font-weight: 700;
-    font-size: 28px;
-    display: grid; place-items: center;
-    margin-bottom: 24px;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
+  .step-num .n {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--yellow);
+    display: grid; place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .icon-tile {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: var(--yellow);
+    display: grid; place-items: center;
+    margin-bottom: 20px;
+  }
+  .icon-tile svg { width: 26px; height: 26px; color: var(--ink); }
   .step h3 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 22px;
-    letter-spacing: -0.02em;
-    margin: 0 0 10px;
-    line-height: 1.15;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.015em;
   }
   .step p {
     color: var(--ink-soft);
-    font-size: 15px;
     margin: 0;
+    font-size: 16px;
     line-height: 1.55;
   }
-  .step-icon {
-    position: absolute;
-    top: 36px; right: 28px;
-    width: 28px; height: 28px;
-    color: var(--ink);
-    opacity: 0.35;
-  }
 
-  /* --- BEFORE / AFTER --- */
-  .compare-sec { background: var(--ink); color: var(--white); }
-  .compare-sec h2 { color: var(--white); }
+  /* --- ANTES / DEPOIS --- */
   .compare {
-    background: var(--ink-2);
-    border: 1px solid var(--line);
-    border-radius: 20px;
+    background: var(--bg);
+    border-radius: var(--r-lg);
     padding: 32px;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -565,145 +525,122 @@ fbq('track', 'PageView');
     align-items: center;
   }
   .compare-col h4 {
-    font-family: var(--body);
-    font-size: 11px;
+    font-size: 12.5px;
+    font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin: 0 0 16px;
-    color: rgba(255,255,255,0.55);
+    margin: 0 0 14px;
+    color: var(--ink-soft);
   }
   .compare-col ul { list-style: none; padding: 0; margin: 0; }
   .compare-col li {
-    font-size: 14px;
-    padding: 8px 0;
+    font-size: 16px;
+    padding: 10px 0;
     display: flex;
     align-items: center;
-    gap: 10px;
-    color: rgba(255,255,255,0.85);
+    gap: 12px;
+    color: var(--ink);
     border-bottom: 1px solid var(--line);
   }
   .compare-col li:last-child { border: none; }
-  .compare-col li .x { color: #FF6B6B; font-weight: 700; }
-  .compare-col li .ch { color: var(--green-wa); font-weight: 700; }
+  .compare-col li .x { color: #D64545; font-weight: 700; }
+  .compare-col li .ch { color: var(--ok); font-weight: 700; }
   .compare-vs {
-    font-family: var(--display);
     font-weight: 700;
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 0.08em;
-    color: rgba(255,255,255,0.5);
+    color: var(--mute);
     writing-mode: vertical-rl;
-    text-orientation: mixed;
     transform: rotate(180deg);
   }
   .compare .winner {
-    background: rgba(255,255,255,0.04);
-    padding: 16px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--bg-soft);
+    padding: 20px 22px;
+    border-radius: var(--r);
   }
-  .compare .winner h4 { color: var(--white); }
+  .compare .winner h4 { color: var(--ink); }
 
-  /* --- PRICING --- */
-  .pricing { background: var(--white); }
-  .range { margin: 0 0 32px; }
-  .range-label {
-    font-family: var(--display);
-    font-size: 17px;
-    font-weight: 700;
-    margin: 0 0 14px;
-  }
+  /* --- PLANOS --- */
+  .range { text-align: center; margin: 0 0 40px; }
+  .range-label { font-size: 18px; font-weight: 700; margin: 0 0 14px; }
   .range-opts {
     display: inline-flex;
-    padding: 4px;
+    padding: 5px;
     gap: 4px;
-    border: 1px solid var(--line-dark);
-    border-radius: 12px;
-    background: var(--white);
+    background: var(--bg-soft);
+    border-radius: 50px;
   }
   .range-opt {
-    height: 42px;
-    padding: 0 20px;
-    border: none;
-    border-radius: 9px;
-    background: transparent;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 50px;
     color: var(--ink-soft);
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     transition: background .15s ease, color .15s ease;
   }
   .range-opt:hover { color: var(--ink); }
-  .range-opt[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+  .range-opt[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
   .range-opt:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .pricing-tiers {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    max-width: 880px;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
   }
   .tier {
-    background: var(--white);
-    border: 1px solid var(--line-dark);
-    border-radius: 24px;
-    padding: 32px 28px 28px;
+    background: var(--bg-soft);
+    border-radius: var(--r-lg);
+    padding: 36px 32px 32px;
     display: flex;
     flex-direction: column;
   }
   .tier-name {
-    font-family: var(--display);
-    font-size: 15px;
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    margin: 0 0 8px;
+    letter-spacing: -0.015em;
+    margin: 0 0 6px;
   }
   .tier-lead {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
     color: var(--ink-soft);
     margin: 0 0 24px;
-    min-height: 42px;
+    min-height: 45px;
   }
-  .tier-price {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
+  .tier-price { display: flex; align-items: baseline; gap: 8px; }
   .tier-price .amt {
-    font-family: var(--display);
-    font-size: 46px;
-    font-weight: 700;
+    font-size: 48px;
+    font-weight: 800;
     letter-spacing: -0.035em;
     line-height: 1;
-    color: var(--ink);
   }
   .tier-price .amt small {
     font-size: 21px;
-    font-weight: 600;
+    font-weight: 700;
     vertical-align: top;
     margin-right: 3px;
   }
-  .tier-price .per { font-size: 15px; color: var(--mute); }
-  .tier-note {
-    font-size: 12.5px;
-    line-height: 1.5;
-    color: var(--mute);
-    margin: 0 0 24px;
-    min-height: 38px;
+  .tier-price .per { font-size: 16px; color: var(--ink-soft); }
+  .tier-range { font-size: 14px; color: var(--ink-soft); margin: 8px 0 0; }
+  .tier-setup {
+    margin: 20px 0 0;
+    background: var(--bg);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
   }
-  .tier-divider { height: 1px; background: var(--line-dark); margin: 0 0 20px; }
-  .tier-feats-lead {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink-soft);
-    letter-spacing: 0.01em;
-    margin: 0 0 14px;
-  }
+  .tier-setup b { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+  .tier-setup span { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+  .tier-divider { height: 1px; background: #E0E0E0; margin: 24px 0 20px; }
+  .tier-feats-lead { font-size: 14px; font-weight: 700; margin: 0 0 14px; }
   .tier-feats {
     list-style: none;
     padding: 0;
-    margin: 0 0 28px;
+    margin: 0 0 24px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -713,154 +650,145 @@ fbq('track', 'PageView');
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font-size: 13.8px;
+    font-size: 15px;
     line-height: 1.4;
-    color: var(--ink-3);
   }
   .tier-feats li .tick {
-    width: 19px; height: 19px;
+    width: 20px; height: 20px;
     border-radius: 50%;
     background: var(--ink);
-    color: var(--white);
+    color: var(--yellow);
     display: grid; place-items: center;
     flex-shrink: 0;
     margin-top: 1px;
   }
   .tier-feats li .tick svg { width: 11px; height: 11px; }
+  .tier-addon {
+    margin: 0 0 24px;
+    padding: 16px;
+    border: 1.5px dashed #D6D6D6;
+    border-radius: var(--r);
+  }
+  .tier-addon h4 { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+  .tier-addon p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  .tier-addon .addon-price { font-size: 15px; color: var(--ink); }
+  .tier-addon .addon-price b { font-weight: 800; }
   .tier-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
     width: 100%;
-    height: 54px;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 15px;
-    letter-spacing: -0.005em;
+    height: 56px;
+    border-radius: 50px;
     background: var(--green-wa);
-    color: var(--ink);
-    transition: transform .15s ease, background .2s ease, color .2s ease;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 16px;
+    transition: transform .15s ease;
   }
-  .tier-cta:hover { transform: translateY(-2px); background: var(--green-deep); color: var(--white); }
+  .tier-cta:hover { transform: translateY(-2px); }
   .pricing-notes {
-    margin-top: 28px;
-    max-width: 880px;
+    max-width: 900px;
+    margin: 28px auto 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 13.5px;
+    gap: 8px;
+    font-size: 15px;
     line-height: 1.5;
-    color: var(--mute);
+    color: var(--ink-soft);
+    text-align: center;
   }
   .pricing-notes p { margin: 0; }
+  .pricing-notes b { color: var(--ink); font-weight: 700; }
   .pricing-notes a {
     color: var(--ink);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
 
-  /* --- FAQ --- */
-  .obj { background: var(--white); border-top: 1px solid var(--line-dark); }
+  /* --- DÚVIDAS --- */
   .obj-list {
     display: grid;
-    grid-template-columns: 1fr;
     gap: 12px;
-    max-width: 980px;
+    max-width: 860px;
+    margin: 0 auto;
   }
   .obj-item {
-    background: var(--white);
-    border: 1px solid var(--line-dark);
-    border-radius: 16px;
+    background: var(--bg);
+    border-radius: var(--r);
     overflow: hidden;
-    transition: border-color .2s ease;
   }
-  .obj-item:hover { border-color: rgba(0,0,0,0.16); }
-  .obj-item.open { border-color: var(--ink); }
   .obj-q {
     width: 100%;
-    background: transparent;
-    border: none;
     text-align: left;
     padding: 24px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: 20px;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
     color: var(--ink);
   }
   .obj-q .qtxt { flex: 1; }
   .obj-toggle {
-    width: 36px; height: 36px;
+    width: 34px; height: 34px;
     border-radius: 50%;
     background: var(--ink);
-    color: var(--white);
+    color: #FFFFFF;
     display: grid; place-items: center;
     transition: transform .25s ease;
     flex-shrink: 0;
   }
   .obj-item.open .obj-toggle { transform: rotate(45deg); }
   .obj-toggle svg { width: 14px; height: 14px; }
-  .obj-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height .35s ease;
-  }
+  .obj-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
   .obj-a-inner {
-    padding: 0 28px 28px;
+    padding: 0 28px 26px;
     color: var(--ink-soft);
     font-size: 16px;
     line-height: 1.6;
     max-width: 720px;
   }
-  .obj-a-inner strong { color: var(--ink); font-weight: 600; }
+  .obj-a-inner strong { color: var(--ink); font-weight: 700; }
 
-  /* --- CTA --- */
-  .cta {
-    background: var(--ink);
-    color: var(--white);
-    padding: 120px 0;
+  /* --- CTA FINAL --- */
+  .final-wrap { padding: 96px 0; }
+  .final-cta {
+    background: var(--yellow);
+    padding: 96px 24px;
+    text-align: center;
+    border-radius: var(--r-xl);
+    margin: 0 24px;
   }
-  .cta-inner { text-align: center; }
-  .cta h2 {
-    font-size: clamp(40px, 6vw, 72px);
-    font-weight: 800;
-    line-height: 1.02;
-    margin: 0 auto 40px;
-    max-width: 900px;
-    color: var(--white);
+  .final-cta h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    margin: 0 auto 36px;
+    color: var(--ink);
   }
-  .btn-wa {
+  .btn-cta-big {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    height: 72px;
-    padding: 0 36px;
+    gap: 12px;
+    height: 60px;
+    padding: 0 28px;
     background: var(--green-wa);
-    color: var(--ink);
-    border: none;
-    border-radius: 16px;
-    font-weight: 600;
-    font-size: 18px;
-    letter-spacing: -0.005em;
-    transition: transform .15s ease, background .2s ease;
+    color: #FFFFFF;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    transition: transform .15s ease;
   }
-  .btn-wa:hover {
-    background: var(--green-deep);
-    color: var(--white);
-    transform: translateY(-3px);
-  }
-  .btn-wa svg { width: 22px; height: 22px; color: currentColor; flex-shrink: 0; }
+  .btn-cta-big:hover { transform: translateY(-2px); }
+  .btn-cta-big svg { width: 22px; height: 22px; flex-shrink: 0; }
 
   /* --- FOOTER --- */
   footer {
-    background: var(--white);
-    border-top: 1px solid var(--line-dark);
+    background: var(--bg);
+    border-top: 1px solid var(--line);
     padding: 56px 0 32px;
   }
   .foot-grid {
@@ -899,7 +827,7 @@ fbq('track', 'PageView');
   }
   .foot-col a:hover { color: var(--ink); }
   .foot-bottom {
-    border-top: 1px solid var(--line-dark);
+    border-top: 1px solid var(--line);
     margin-top: 48px;
     padding-top: 24px;
     display: flex;
@@ -912,15 +840,15 @@ fbq('track', 'PageView');
   .foot-legal {
     margin-top: 12px;
     padding-top: 12px;
-    border-top: 1px solid var(--line-dark);
+    border-top: 1px solid var(--line);
     font-size: 11.5px;
     color: var(--mute);
     line-height: 1.6;
   }
 
   .btn-primary,
+  .btn-cta-big,
   .nav-cta,
-  .btn-wa,
   .hero-ghost,
   .tier-cta,
   .tpl-btn,
@@ -936,42 +864,38 @@ fbq('track', 'PageView');
 
   /* --- RESPONSIVE --- */
   @media (max-width: 960px) {
+    .hero { padding: 56px 0 64px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 56px; }
+    .hero-sub { font-size: 18px; }
+    .phone-stage { min-height: auto; }
     .nav-links { display: none; }
-    section { padding: 80px 0; }
-    .hero { padding: 48px 0 72px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
-    .phone-stage { order: -1; min-height: auto; }
-    .steps { grid-template-columns: 1fr; }
-    .compare { grid-template-columns: 1fr; }
+    .nav-cta { padding: 0 14px; font-size: 13px; height: 38px; }
+    section { padding: 72px 0; }
+    .how-steps { grid-template-columns: 1fr; gap: 14px; }
+    .compare { grid-template-columns: 1fr; padding: 24px; }
     .compare-vs {
       writing-mode: horizontal-tb;
       transform: none;
       text-align: center;
-      padding: 8px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
     }
     .pricing-tiers { grid-template-columns: 1fr; max-width: 480px; }
-    .pricing-notes { max-width: 480px; }
-    .tier-lead, .tier-note { min-height: 0; }
+    .tier-lead { min-height: 0; }
     .obj-q { font-size: 17px; padding: 20px; gap: 16px; }
     .obj-a-inner { padding: 0 20px 22px; font-size: 15px; }
-    .cta { padding: 80px 0; }
-    .btn-wa { height: 62px; padding: 0 24px; font-size: 16px; }
+    .final-wrap { padding: 72px 0; }
+    .final-cta { padding: 64px 24px; margin: 0 16px; }
     .foot-grid { flex-direction: column; gap: 32px; }
     .foot-links { grid-template-columns: repeat(2, auto); gap: 28px 40px; }
   }
   @media (max-width: 520px) {
-    .nav-inner { height: 64px; }
-    .nav-cta { height: 38px; padding: 0 14px; font-size: 13px; }
     .phone { width: 300px; }
-    h1.hero-title { font-size: 40px; }
-    .hero-sub { font-size: 19px; }
-    .btn-primary { height: 56px; font-size: 15px; padding: 0 22px; }
-    .step { padding: 28px 22px; }
+    .step { padding: 28px 24px; }
+    .tier { padding: 28px 22px 24px; }
+    .hero-sub { font-size: 17px; }
+    .btn-primary { height: 54px; font-size: 15.5px; padding: 0 22px; }
+    .btn-primary svg { width: 20px; height: 20px; }
     .range-opts { display: flex; }
     .range-opt { flex: 1; padding: 0 8px; font-size: 14px; }
-    .tier { padding: 28px 22px 24px; }
   }
 </style>
 </head>
@@ -994,7 +918,7 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
       <a href="#duvidas" class="nav-link">Dúvidas</a>
     </div>
     <a data-event="partner_whatsapp_click" href="https://wa.me/5515996993842?text=Ol%C3%A1!%20Tenho%20interesse%20em%20cadastrar%20minha%20distribuidora%20na%20Fastgas." class="nav-cta" target="_blank" rel="noopener">
-      <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.4 1.8 6.2L4 29l8-2c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.6 16.7c-.3.8-1.6 1.5-2.3 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.5-4.7-5.7-4.9-.2-.2-1.4-1.8-1.4-3.5s.9-2.5 1.2-2.8c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.5 1.1 2.7.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.5.6-.2.2-.4.4-.2.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.8 1.8.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.3.7-.2.3.1 1.9.9 2.2 1 .3.2.6.2.6.4.1.2.1.9-.3 1.7z"/></svg>
+      <svg viewBox="0 0 720 720" fill="currentColor" aria-hidden="true"><path d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z"/><path d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36-23.12-23.12-41.58-47.52-55.37-73.19-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z"/></svg>
       Quero ser parceiro
     </a>
   </div>
@@ -1002,13 +926,13 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
 
 <!-- HERO -->
 <header class="hero">
-  <div class="container hero-grid">
+  <div class="container hero-inner">
     <div>
-      <h1 class="hero-title">Receba pedidos<br>de gás e água no seu WhatsApp</h1>
+      <h1>Receba pedidos de gás e água no seu WhatsApp</h1>
       <p class="hero-sub">Seu número, sua marca, atendimento automático 24h.</p>
-      <div class="hero-cta">
+      <div class="hero-cta-row">
         <a data-event="partner_whatsapp_click" href="https://wa.me/5515996993842?text=Ol%C3%A1!%20Tenho%20interesse%20em%20cadastrar%20minha%20distribuidora%20na%20Fastgas." class="btn-primary" target="_blank" rel="noopener">
-          <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.4 1.8 6.2L4 29l8-2c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.6 16.7c-.3.8-1.6 1.5-2.3 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.5-4.7-5.7-4.9-.2-.2-1.4-1.8-1.4-3.5s.9-2.5 1.2-2.8c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.5 1.1 2.7.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.5.6-.2.2-.4.4-.2.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.8 1.8.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.3.7-.2.3.1 1.9.9 2.2 1 .3.2.6.2.6.4.1.2.1.9-.3 1.7z"/></svg>
+          <svg viewBox="0 0 720 720" fill="currentColor" aria-hidden="true"><path d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z"/><path d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36-23.12-23.12-41.58-47.52-55.37-73.19-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z"/></svg>
           Quero ser parceiro
         </a>
         <a href="#precos" class="hero-ghost">Ver planos e preços →</a>
@@ -1125,28 +1049,34 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
 </header>
 
 <!-- COMO FUNCIONA -->
-<section class="how" id="como">
+<section id="como">
   <div class="container">
     <div class="section-head">
       <h2>Como funciona</h2>
     </div>
 
-    <div class="steps">
+    <div class="how-steps">
       <div class="step">
-        <div class="step-num">1</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <div class="step-num"><span class="n">1</span> Passo</div>
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
         <h3>O cliente faz o pedido pelo WhatsApp</h3>
         <p>Ele informa o endereço, vê o catálogo com os preços daquela região e escolhe a forma de pagamento, tudo no número da sua distribuidora.</p>
       </div>
       <div class="step">
-        <div class="step-num">2</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="step-num"><span class="n">2</span> Passo</div>
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
         <h3>O pedido chega na unidade certa</h3>
         <p>A Fastgas identifica qual das suas unidades atende aquele endereço e envia o pedido para lá. Você só recebe pedidos de onde entrega, com o preço da região, e cada pedido chega pronto, com endereço e forma de pagamento.</p>
       </div>
       <div class="step">
-        <div class="step-num">3</div>
-        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        <div class="step-num"><span class="n">3</span> Passo</div>
+        <div class="icon-tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
         <h3>Toque em “Aceitar” e entregue</h3>
         <p>Num toque você recebe os dados do cliente e a localização exata da entrega. O pedido fica registrado na sua base.</p>
       </div>
@@ -1155,7 +1085,7 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
 </section>
 
 <!-- ANTES / DEPOIS -->
-<section class="compare-sec" id="beneficios">
+<section class="soft" id="beneficios">
   <div class="container">
     <div class="section-head">
       <h2>Antes e depois da Fastgas</h2>
@@ -1170,7 +1100,7 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
           <li><span class="x">✕</span> Nenhum registro de quem já comprou</li>
         </ul>
       </div>
-      <div class="compare-vs">vs Fastgas</div>
+      <div class="compare-vs">vs</div>
       <div class="compare-col winner">
         <h4>Com Fastgas</h4>
         <ul>
@@ -1185,7 +1115,7 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
 </section>
 
 <!-- PLANOS -->
-<section class="pricing" id="precos">
+<section id="precos">
   <div class="container">
     <div class="section-head">
       <h2>Planos</h2>
@@ -1210,7 +1140,8 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
           <span class="amt"><small>R$</small><span class="price" data-p200="299" data-p500="499" data-p1000="799">299</span></span>
           <span class="per">/mês</span>
         </div>
-        <p class="tier-note">Até <span class="range-num">200</span> pedidos por mês.</p>
+        <p class="tier-range">Até <span class="range-num">200</span> pedidos por mês</p>
+        <div class="tier-setup"><b>+ R$ 490</b> de setup<span>Pago uma vez, na contratação</span></div>
 
         <div class="tier-divider"></div>
         <ul class="tier-feats">
@@ -1221,6 +1152,12 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>Gestão de pedidos e entregadores</li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>Sua base de clientes</li>
         </ul>
+
+        <div class="tier-addon">
+          <h4>Adicional: campanhas de recompra no WhatsApp</h4>
+          <p>Ofertas, lembretes e reativação para a sua própria base de clientes. A Fastgas fornece a infraestrutura de envio.</p>
+          <div class="addon-price"><b>R$ 0,50</b> por mensagem enviada, cobrado à parte da mensalidade.</div>
+        </div>
 
         <a data-event="partner_whatsapp_click" href="https://wa.me/5515996993842?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20Essencial%20da%20Fastgas." class="tier-cta" target="_blank" rel="noopener">
           Quero a minha operação
@@ -1236,17 +1173,23 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
           <span class="amt"><small>R$</small><span class="price" data-p200="1.290" data-p500="1.490" data-p1000="1.790">1.290</span></span>
           <span class="per">/mês</span>
         </div>
-        <p class="tier-note">Até <span class="range-num">200</span> pedidos por mês. Verba de anúncios paga à parte.</p>
+        <p class="tier-range">Até <span class="range-num">200</span> pedidos por mês · verba de anúncios paga à parte</p>
+        <div class="tier-setup"><b>+ R$ 490</b> de setup<span>Pago uma vez, na contratação</span></div>
 
         <div class="tier-divider"></div>
         <p class="tier-feats-lead">Tudo do Essencial, mais:</p>
         <ul class="tier-feats">
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>Gestão de Google Ads</li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>Gestão de Meta Ads</li>
-          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>Campanhas de recompra no WhatsApp</li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>Landing page da distribuidora</li>
           <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>Relatório mensal</li>
         </ul>
+
+        <div class="tier-addon">
+          <h4>Adicional: campanhas de recompra no WhatsApp</h4>
+          <p>Ofertas, lembretes e reativação para a sua própria base de clientes. A Fastgas fornece a infraestrutura de envio.</p>
+          <div class="addon-price"><b>R$ 0,50</b> por mensagem enviada, cobrado à parte da mensalidade.</div>
+        </div>
 
         <a data-event="partner_whatsapp_click" href="https://wa.me/5515996993842?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20Pro%20da%20Fastgas." class="tier-cta" target="_blank" rel="noopener">
           Quero o plano completo
@@ -1255,15 +1198,15 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
     </div>
 
     <div class="pricing-notes">
-      <p>Acima de 1.000 pedidos ou só marketing? <a data-event="partner_whatsapp_click" href="https://wa.me/5515996993842?text=Ol%C3%A1!%20Tenho%20interesse%20no%20marketing%20como%20servi%C3%A7o%20da%20Fastgas." target="_blank" rel="noopener">Fale com a gente.</a></p>
-      <p>Setup único de R$490 · 1º mês sem mensalidade · Sem fidelidade</p>
+      <p><b>1º mês sem mensalidade · Sem fidelidade</b></p>
       <p>Passou da faixa no mês? Nenhum pedido é bloqueado: os extras são cobrados à parte e a gente avisa para você trocar de faixa.</p>
+      <p>Acima de 1.000 pedidos ou só marketing? <a data-event="partner_whatsapp_click" href="https://wa.me/5515996993842?text=Ol%C3%A1!%20Tenho%20interesse%20no%20marketing%20como%20servi%C3%A7o%20da%20Fastgas." target="_blank" rel="noopener">Fale com a gente.</a></p>
     </div>
   </div>
 </section>
 
 <!-- DÚVIDAS -->
-<section class="obj" id="duvidas">
+<section class="soft" id="duvidas">
   <div class="container">
     <div class="section-head">
       <h2>Dúvidas</h2>
@@ -1296,7 +1239,7 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
           <span class="obj-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
         <div class="obj-a"><div class="obj-a-inner">
-          <strong>Já está incluso no plano.</strong> Você paga pela faixa de pedidos, sem cobrança surpresa da Meta.
+          <strong>Já está incluso no plano.</strong> Você paga pela faixa de pedidos, sem cobrança surpresa da Meta. A única cobrança por mensagem é a das campanhas de recompra, se você usar: R$ 0,50 por mensagem enviada.
         </div></div>
       </div>
 
@@ -1313,23 +1256,23 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta" id="cta">
-  <div class="container cta-inner">
+<!-- CTA FINAL -->
+<div class="final-wrap">
+  <div class="final-cta" id="cta">
     <h2>Comece hoje.</h2>
-    <a data-event="partner_whatsapp_click" href="https://wa.me/5515996993842?text=Ol%C3%A1!%20Tenho%20interesse%20em%20cadastrar%20minha%20distribuidora%20na%20Fastgas." class="btn-wa" target="_blank" rel="noopener">
-      <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.7 4.4 1.8 6.2L4 29l8-2c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm6.6 16.7c-.3.8-1.6 1.5-2.3 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.5-4.7-5.7-4.9-.2-.2-1.4-1.8-1.4-3.5s.9-2.5 1.2-2.8c.3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.5 1.1 2.7.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.5-.5.6-.2.2-.4.4-.2.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.8 1.8.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.4-.3.7-.2.3.1 1.9.9 2.2 1 .3.2.6.2.6.4.1.2.1.9-.3 1.7z"/></svg>
+    <a data-event="partner_whatsapp_click" href="https://wa.me/5515996993842?text=Ol%C3%A1!%20Tenho%20interesse%20em%20cadastrar%20minha%20distribuidora%20na%20Fastgas." class="btn-cta-big" target="_blank" rel="noopener">
+      <svg viewBox="0 0 720 720" fill="currentColor" aria-hidden="true"><path d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z"/><path d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36-23.12-23.12-41.58-47.52-55.37-73.19-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z"/></svg>
       Quero ser parceiro
     </a>
   </div>
-</section>
+</div>
 
 <!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div class="foot-left">
-        <a href="#" class="logo"><img src="logo.svg" alt="Fastgas" /></a>
+        <a href="#" class="logo"><img src="logo_cilinder.svg" alt="Fastgas" /></a>
         <p>Pedidos de gás e água no WhatsApp da sua distribuidora, com a sua marca e o seu número.</p>
       </div>
       <div class="foot-links">
@@ -1395,3 +1338,4 @@ src="https://www.facebook.com/tr?id=4017923668512738&ev=PageView&noscript=1"
 
 </body>
 </html>
+
